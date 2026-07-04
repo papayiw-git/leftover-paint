@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="width:max-content;min-width:100%;min-height:100vh;box-sizing:border-box;padding:48px;background:#e7e5df;font-family:'Inter',sans-serif">
+
+  <!-- LANG TOGGLE -->
+  <div style="position:fixed;top:18px;right:18px;z-index:100;display:flex;background:#fff;border:1px solid #ddd6c9;border-radius:11px;overflow:hidden;box-shadow:0 6px 18px rgba(60,50,35,.12)">
+    <div onClick="{{ setTH }}" style="font-size:12.5px;font-weight:700;padding:8px 14px;cursor:pointer;background:{{ thBg }};color:{{ thColor }}">TH</div>
+    <div onClick="{{ setEN }}" style="font-size:12.5px;font-weight:700;padding:8px 14px;cursor:pointer;background:{{ enBg }};color:{{ enColor }}">EN</div>
+  </div>
+
+  <!-- INTRO / REASONING -->
+  <div style="max-width:760px;margin-bottom:44px">
+    <div style="font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a948a;margin-bottom:12px">LeftoverPaint · ออกแบบหน้าจอหลัก · มือถือ 390px</div>
+    <h1 style="font-size:30px;font-weight:700;color:#2b2823;letter-spacing:-.02em;margin-bottom:14px;line-height:1.15">บันทึกสีบ้าน — 2 แนวทางให้เลือก</h1>
+    <p style="font-size:15px;line-height:1.6;color:#615b51;max-width:660px">ทั้งสองแบบใช้ฟอนต์ Inter วางสีจริงที่บันทึกไว้เป็น <b>swatch ตัวเอก</b> และเดินเรื่องด้วยอารมณ์ "สมุดบันทึกบ้าน" ที่เป็นระเบียบ พึ่งได้ ความต่างอยู่ที่ <b>เลย์เอาต์ + โทนสี</b> เลือกแบบที่ชอบแล้วผมจะต่อยอดให้ครบทุกหน้า + ทำเป็น PWA ใช้งานจริง</p>
+    <div style="display:flex;gap:28px;margin-top:22px;flex-wrap:wrap">
+      <div style="display:flex;gap:10px;align-items:flex-start;max-width:320px">
+        <div style="width:34px;height:34px;border-radius:8px;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #ddd6c9"><div style="width:16px;height:16px;border-radius:4px;background:#a65e3e"></div></div>
+        <div><div style="font-size:13px;font-weight:600;color:#2b2823">A · สมุดบันทึก</div><div style="font-size:12.5px;color:#7a746a;line-height:1.45">ครีม-ไม้ อบอุ่น การ์ดเต็มกว้าง swatch ก้อนใหญ่ อ่านสบาย</div></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;max-width:320px">
+        <div style="width:34px;height:34px;border-radius:8px;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #ddd6c9"><div style="width:16px;height:16px;border-radius:4px;background:#33302b"></div></div>
+        <div><div style="font-size:13px;font-weight:600;color:#2b2823">B · แคตตาล็อกสี</div><div style="font-size:12.5px;color:#7a746a;line-height:1.45">เทาอุ่น-ถ่าน กริดสีก้อนโต โมเดิร์น แน่น แอปจริงจัง</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION A ============ -->
+  <div style="margin-bottom:56px">
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px">
+      <div style="font-family:'Roboto Mono',monospace;font-size:13px;font-weight:500;color:#a65e3e;letter-spacing:.08em">OPTION A</div>
+      <div style="font-size:15px;font-weight:600;color:#2b2823">สมุดบันทึก · ครีม + ไม้</div>
+    </div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+
+      <!-- A1 Dashboard -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">01 · หน้าหลัก</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(60,50,35,.22)">
+          <div style="width:368px;height:812px;background:#f6efe3;border-radius:32px;overflow:hidden;position:relative">
+            <!-- status bar -->
+            <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font-size:14px;font-weight:600;color:#2b2823"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="width:17px;height:10px;border:1.5px solid #2b2823;border-radius:3px;display:inline-block"></span></span></div>
+            <!-- header -->
+            <div style="padding:14px 22px 6px">
+              <div style="font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a89e8c">วันอังคารที่ 24 มิ.ย.</div>
+              <div style="font-size:25px;font-weight:700;color:#2b2823;letter-spacing:-.02em;margin-top:3px">บ้านของฉัน</div>
+            </div>
+            <!-- stat strip -->
+            <div style="display:flex;gap:10px;padding:14px 22px 4px">
+              <div style="flex:1;background:#fff;border:1px solid #eadfcb;border-radius:16px;padding:13px 14px"><div style="font-size:26px;font-weight:700;color:#a65e3e;line-height:1">8</div><div style="font-size:12px;color:#7a746a;margin-top:3px">ห้องในบ้าน</div></div>
+              <div style="flex:1;background:#fff;border:1px solid #eadfcb;border-radius:16px;padding:13px 14px"><div style="font-size:26px;font-weight:700;color:#8a7d4f;line-height:1">5</div><div style="font-size:12px;color:#7a746a;margin-top:3px">ของใช้ในบ้าน</div></div>
+            </div>
+            <!-- recent label -->
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px 10px"><div style="font-size:15px;font-weight:600;color:#2b2823">บันทึกล่าสุด</div><div style="font-size:13px;color:#a65e3e;font-weight:500">ดูทั้งหมด</div></div>
+            <!-- recent card -->
+            <div style="margin:0 22px;background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden">
+              <div style="display:flex;gap:0">
+                <div style="width:56px;background:#9cae8f;flex:none"></div>
+                <div style="padding:13px 14px;flex:1">
+                  <div style="font-size:16px;font-weight:600;color:#2b2823">ห้องนอนใหญ่</div>
+                  <div style="font-size:13px;color:#7a746a;margin-top:3px">Dulux · Sage Whisper</div>
+                  <div style="font-family:'Roboto Mono',monospace;font-size:12px;color:#a65e3e;margin-top:8px;background:#f6efe3;display:inline-block;padding:3px 8px;border-radius:6px">30GY 55/107</div>
+                </div>
+                <div style="width:92px;flex:none;background-image:url(https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=320&q=70);background-size:cover;background-position:center"></div>
+              </div>
+            </div>
+            <!-- quick add -->
+            <div style="padding:18px 22px 10px"><div style="font-size:15px;font-weight:600;color:#2b2823;margin-bottom:10px">เพิ่มอย่างรวดเร็ว</div>
+              <div style="display:flex;gap:10px">
+                <div style="flex:1;background:#a65e3e;border-radius:14px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:8px"><div style="width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.22)"></div><div style="font-size:13.5px;font-weight:600">บันทึกห้อง</div></div>
+                <div style="flex:1;background:#fff;border:1px solid #eadfcb;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px"><div style="width:22px;height:22px;border-radius:6px;background:#efe7d6"></div><div style="font-size:13.5px;font-weight:600;color:#2b2823">ของใช้บ้าน</div></div>
+              </div>
+            </div>
+            <!-- bottom nav -->
+            <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:#fffdf8;border-top:1px solid #eadfcb;display:flex;align-items:center;padding:0 14px 10px">
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;background:#a65e3e;margin:0 auto"></div><div style="font-size:10.5px;color:#a65e3e;margin-top:4px;font-weight:600">หน้าหลัก</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ห้อง</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:50%;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ของใช้</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ตั้งค่า</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A2 Rooms list -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">02 · ห้องในบ้าน + swatch</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(60,50,35,.22)">
+          <div style="width:368px;height:812px;background:#f6efe3;border-radius:32px;overflow:hidden;position:relative">
+            <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font-size:14px;font-weight:600;color:#2b2823"><span>9:41</span><span style="width:17px;height:10px;border:1.5px solid #2b2823;border-radius:3px;display:inline-block"></span></div>
+            <div style="padding:12px 22px 8px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:25px;font-weight:700;color:#2b2823;letter-spacing:-.02em">ห้องในบ้าน</div><div style="width:38px;height:38px;border-radius:11px;background:#a65e3e;display:flex;align-items:center;justify-content:center"><div style="position:relative;width:16px;height:16px"><div style="position:absolute;top:7px;left:0;width:16px;height:2px;background:#fff;border-radius:2px"></div><div style="position:absolute;left:7px;top:0;width:2px;height:16px;background:#fff;border-radius:2px"></div></div></div></div>
+            <!-- search -->
+            <div style="margin:8px 22px 4px;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:10px"><div style="width:14px;height:14px;border:2px solid #c3b69f;border-radius:50%"></div><div style="font-size:14px;color:#a89e8c">ค้นหาห้อง หรือรหัสสี</div></div>
+            <!-- list -->
+            <div style="padding:12px 22px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden;height:610px">
+              <!-- item -->
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden;display:flex"><div style="width:80px;background:#9cae8f;flex:none"></div><div style="padding:13px 14px;flex:1"><div style="font-size:16px;font-weight:600;color:#2b2823">ห้องนอนใหญ่</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">Dulux · Sage Whisper · ด้าน</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:7px">30GY 55/107</div></div></div>
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden;display:flex"><div style="width:80px;background:#e4d5b7;flex:none"></div><div style="padding:13px 14px;flex:1"><div style="font-size:16px;font-weight:600;color:#2b2823">ห้องนั่งเล่น</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">TOA · Warm Linen · เนียน</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:7px">TOA-1042</div></div></div>
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden;display:flex"><div style="width:80px;background:#afc0be;flex:none"></div><div style="padding:13px 14px;flex:1"><div style="font-size:16px;font-weight:600;color:#2b2823">ห้องครัว</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">Nippon · Mint Breeze · กึ่งเงา</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:7px">NP-2210</div></div></div>
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden;display:flex"><div style="width:80px;background:#c3d2d6;flex:none"></div><div style="padding:13px 14px;flex:1"><div style="font-size:16px;font-weight:600;color:#2b2823">ห้องน้ำชั้นบน</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">Dulux · Cool Cloud · เนียน</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:7px">50BB 72/030</div></div></div>
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden;display:flex"><div style="width:80px;background:#87977e;flex:none"></div><div style="padding:13px 14px;flex:1"><div style="font-size:16px;font-weight:600;color:#2b2823">ห้องทำงาน</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">Beger · Forest Calm · ด้าน</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:7px">BG-7781</div></div></div>
+            </div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:#fffdf8;border-top:1px solid #eadfcb;display:flex;align-items:center;padding:0 14px 10px">
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">หน้าหลัก</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;background:#a65e3e;margin:0 auto"></div><div style="font-size:10.5px;color:#a65e3e;margin-top:4px;font-weight:600">ห้อง</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:50%;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ของใช้</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ตั้งค่า</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A3 Detail -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">03 · รายละเอียดห้อง</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(60,50,35,.22)">
+          <div style="width:368px;height:812px;background:#f6efe3;border-radius:32px;overflow:hidden;position:relative">
+            <!-- hero swatch -->
+            <div style="height:280px;background:#9cae8f;position:relative">
+              <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:14px;font-weight:600;color:#2b2823"><span>9:41</span><span style="width:17px;height:10px;border:1.5px solid #2b2823;border-radius:3px;display:inline-block"></span></div>
+              <div style="display:flex;justify-content:space-between;padding:6px 18px">
+                <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center"><div style="width:9px;height:9px;border-left:2px solid #2b2823;border-bottom:2px solid #2b2823;transform:rotate(45deg);margin-left:3px"></div></div>
+                <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center"><div style="width:14px;height:14px;border:2px solid #2b2823;border-radius:4px"></div></div>
+              </div>
+              <div style="position:absolute;bottom:18px;left:22px;font-family:'Roboto Mono',monospace;font-size:12px;color:rgba(43,40,35,.65);background:rgba(255,255,255,.5);padding:5px 11px;border-radius:8px;backdrop-filter:blur(4px)">สีจริง · 30GY 55/107</div>
+            </div>
+            <!-- body -->
+            <div style="padding:20px 22px 0;height:482px;overflow:hidden">
+              <div style="font-size:23px;font-weight:700;color:#2b2823;letter-spacing:-.02em">ห้องนอนใหญ่</div>
+              <div style="font-size:14px;color:#7a746a;margin-top:3px">ทาเมื่อ มี.ค. 2024 · ผนัง 3 ด้าน</div>
+              <!-- info rows -->
+              <div style="margin-top:18px;background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden">
+                <div style="display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0e8d8"><span style="font-size:13.5px;color:#7a746a">ยี่ห้อ</span><span style="font-size:14px;font-weight:600;color:#2b2823">Dulux EasyClean</span></div>
+                <div style="display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0e8d8"><span style="font-size:13.5px;color:#7a746a">ชื่อสี</span><span style="font-size:14px;font-weight:600;color:#2b2823">Sage Whisper</span></div>
+                <div style="display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0e8d8"><span style="font-size:13.5px;color:#7a746a">รหัสสี</span><span style="font-family:'Roboto Mono',monospace;font-size:14px;font-weight:600;color:#a65e3e">30GY 55/107</span></div>
+                <div style="display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0e8d8"><span style="font-size:13.5px;color:#7a746a">ความเงา</span><span style="font-size:14px;font-weight:600;color:#2b2823">ด้าน (Matt)</span></div>
+                <div style="display:flex;justify-content:space-between;padding:14px 16px"><span style="font-size:13.5px;color:#7a746a">ซื้อจาก</span><span style="font-size:14px;font-weight:600;color:#2b2823">HomePro รัชดา</span></div>
+              </div>
+              <!-- photo thumbs -->
+              <div style="display:flex;gap:10px;margin-top:16px">
+                <div style="flex:1;height:74px;border-radius:13px;background-image:url(https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=320&q=70);background-size:cover;background-position:center"></div>
+                <div style="flex:1;height:74px;border-radius:13px;background-image:url(https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=320&q=70);background-size:cover;background-position:center"></div>
+                <div style="flex:1;height:74px;border-radius:13px;background:#efe7d6;border:1px dashed #c3b69f;display:flex;align-items:center;justify-content:center"><span style="font-family:'Roboto Mono',monospace;font-size:16px;color:#a89e8c">+</span></div>
+              </div>
+            </div>
+            <!-- sticky action -->
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 22px 26px;background:linear-gradient(to top,#f6efe3 70%,transparent)"><div style="background:#a65e3e;border-radius:15px;padding:15px;text-align:center;color:#fff;font-size:15px;font-weight:600">บันทึกไว้ก่อนไปซื้อสี</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A4 Household items -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">04 · ของใช้ในบ้านอื่น</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(60,50,35,.22)">
+          <div style="width:368px;height:812px;background:#f6efe3;border-radius:32px;overflow:hidden;position:relative">
+            <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font-size:14px;font-weight:600;color:#2b2823"><span>9:41</span><span style="width:17px;height:10px;border:1.5px solid #2b2823;border-radius:3px;display:inline-block"></span></div>
+            <div style="padding:12px 22px 8px"><div style="font-size:25px;font-weight:700;color:#2b2823;letter-spacing:-.02em">ของใช้ในบ้าน</div><div style="font-size:13.5px;color:#7a746a;margin-top:2px">วัสดุ-รุ่น-ที่ซื้อ เก็บไว้ที่เดียว</div></div>
+            <div style="padding:10px 22px 0;display:flex;flex-direction:column;gap:12px;height:622px;overflow:hidden">
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center"><div style="width:52px;height:52px;border-radius:13px;background:#b68a5e;flex:none"></div><div style="flex:1"><div style="font-size:15.5px;font-weight:600;color:#2b2823">พื้นไม้ลามิเนต</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">ห้องนั่งเล่น · โอ๊คธรรมชาติ</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:6px">Kronotex · D3032</div></div></div>
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center"><div style="width:52px;height:52px;border-radius:13px;background:#c7c9c4;flex:none"></div><div style="flex:1"><div style="font-size:15.5px;font-weight:600;color:#2b2823">กระเบื้องห้องน้ำ</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">ห้องน้ำชั้นล่าง · เทาด้าน 30×60</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:6px">COTTO · GT-664</div></div></div>
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center"><div style="width:52px;height:52px;border-radius:13px;background:#bbd0db;flex:none"></div><div style="flex:1"><div style="font-size:15.5px;font-weight:600;color:#2b2823">วอลเปเปอร์</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">ห้องเด็ก · ลายเมฆฟ้า</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:6px">Goodrich · GR-118</div></div></div>
+              <div style="background:#fff;border:1px solid #eadfcb;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center"><div style="width:52px;height:52px;border-radius:13px;background:#ece6da;flex:none;border:1px solid #e0d6c2"></div><div style="flex:1"><div style="font-size:15.5px;font-weight:600;color:#2b2823">ยาแนวกระเบื้อง</div><div style="font-size:12.5px;color:#7a746a;margin-top:2px">ครัว · ขาวครีม</div><div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:6px">Jorakay · #103</div></div></div>
+            </div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:#fffdf8;border-top:1px solid #eadfcb;display:flex;align-items:center;padding:0 14px 10px">
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">หน้าหลัก</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ห้อง</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:#a65e3e;margin:0 auto"></div><div style="font-size:10.5px;color:#a65e3e;margin-top:4px;font-weight:600">ของใช้</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3b69f;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ตั้งค่า</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ OPTION B ============ -->
+  <div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px">
+      <div style="font-family:'Roboto Mono',monospace;font-size:13px;font-weight:500;color:#33302b;letter-spacing:.08em">OPTION B</div>
+      <div style="font-size:15px;font-weight:600;color:#2b2823">แคตตาล็อกสี · เทาอุ่น + ถ่าน</div>
+    </div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+
+      <!-- B1 Dashboard -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">01 · หน้าหลัก</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(45,42,36,.28)">
+          <div style="width:368px;height:812px;background:#eceae3;border-radius:32px;overflow:hidden;position:relative">
+            <!-- charcoal header -->
+            <div style="background:#33302b;padding:0 0 22px">
+              <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font-size:14px;font-weight:600;color:#f3f1ea"><span>9:41</span><span style="width:17px;height:10px;border:1.5px solid #f3f1ea;border-radius:3px;display:inline-block"></span></div>
+              <div style="padding:12px 24px 0"><div style="font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a948a">LEFTOVERPAINT</div><div style="font-size:26px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-top:6px">บ้านของฉัน</div>
+                <div style="display:flex;gap:22px;margin-top:16px"><div><div style="font-size:24px;font-weight:700;color:#fff;line-height:1">8</div><div style="font-size:11.5px;color:#b0aaa0;margin-top:2px">ห้อง</div></div><div style="width:1px;background:#4a463f"></div><div><div style="font-size:24px;font-weight:700;color:#fff;line-height:1">5</div><div style="font-size:11.5px;color:#b0aaa0;margin-top:2px">ของใช้</div></div></div>
+              </div>
+            </div>
+            <!-- recent palette strip -->
+            <div style="padding:18px 24px 6px"><div style="font-size:14px;font-weight:600;color:#33302b;margin-bottom:12px">พาเลตต์บ้าน</div>
+              <div style="display:flex;gap:0;border-radius:14px;overflow:hidden;height:64px">
+                <div style="flex:1;background:#9cae8f"></div><div style="flex:1;background:#e4d5b7"></div><div style="flex:1;background:#afc0be"></div><div style="flex:1;background:#c3d2d6"></div><div style="flex:1;background:#87977e"></div><div style="flex:1;background:#d8cdba"></div>
+              </div>
+            </div>
+            <!-- reminder card -->
+            <div style="margin:16px 24px 0;background:#fff;border-radius:16px;padding:16px;display:flex;gap:13px;align-items:center;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="width:44px;height:44px;border-radius:12px;background:#f0c66a;flex:none;display:flex;align-items:center;justify-content:center"><div style="width:6px;height:6px;border-radius:50%;background:#33302b"></div></div><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#33302b">เตือนความจำ</div><div style="font-size:12.5px;color:#80796e;margin-top:2px;line-height:1.4">เหลือสีห้องนอนใหญ่ ¼ กระป๋อง</div></div></div>
+            <!-- recent rooms label -->
+            <div style="display:flex;justify-content:space-between;padding:22px 24px 12px"><div style="font-size:14px;font-weight:600;color:#33302b">ล่าสุด</div><div style="font-size:13px;color:#80796e">ทั้งหมด</div></div>
+            <div style="padding:0 24px;display:flex;gap:12px">
+              <div style="flex:1;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:72px;background:#9cae8f"></div><div style="padding:11px 12px"><div style="font-size:14px;font-weight:600;color:#33302b">ห้องนอนใหญ่</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#80796e;margin-top:4px">30GY 55/107</div></div></div>
+              <div style="flex:1;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:72px;background:#e4d5b7"></div><div style="padding:11px 12px"><div style="font-size:14px;font-weight:600;color:#33302b">ห้องนั่งเล่น</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#80796e;margin-top:4px">TOA-1042</div></div></div>
+            </div>
+            <!-- bottom nav -->
+            <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:#fff;border-top:1px solid #e2ded5;display:flex;align-items:center;padding:0 14px 10px">
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;background:#33302b;margin:0 auto"></div><div style="font-size:10.5px;color:#33302b;margin-top:4px;font-weight:600">หน้าหลัก</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ห้อง</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:50%;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ของใช้</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ตั้งค่า</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B2 Rooms grid -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">02 · ห้องในบ้าน + swatch</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(45,42,36,.28)">
+          <div style="width:368px;height:812px;background:#eceae3;border-radius:32px;overflow:hidden;position:relative">
+            <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font-size:14px;font-weight:600;color:#33302b"><span>9:41</span><span style="width:17px;height:10px;border:1.5px solid #33302b;border-radius:3px;display:inline-block"></span></div>
+            <div style="padding:12px 24px 6px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:25px;font-weight:700;color:#33302b;letter-spacing:-.02em">ห้องในบ้าน</div><div style="width:38px;height:38px;border-radius:11px;background:#33302b;display:flex;align-items:center;justify-content:center"><div style="position:relative;width:16px;height:16px"><div style="position:absolute;top:7px;left:0;width:16px;height:2px;background:#fff;border-radius:2px"></div><div style="position:absolute;left:7px;top:0;width:2px;height:16px;background:#fff;border-radius:2px"></div></div></div></div>
+            <!-- filter chips -->
+            <div style="display:flex;gap:8px;padding:8px 24px 0"><div style="background:#33302b;color:#fff;font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:20px">ทั้งหมด</div><div style="background:#fff;color:#80796e;font-size:12.5px;padding:7px 14px;border-radius:20px;border:1px solid #e2ded5">ชั้นบน</div><div style="background:#fff;color:#80796e;font-size:12.5px;padding:7px 14px;border-radius:20px;border:1px solid #e2ded5">ชั้นล่าง</div></div>
+            <!-- grid -->
+            <div style="padding:14px 24px 0;display:grid;grid-template-columns:1fr 1fr;gap:13px;height:600px;overflow:hidden;align-content:start">
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:96px;background:#9cae8f"></div><div style="padding:11px 12px"><div style="font-size:14.5px;font-weight:600;color:#33302b">ห้องนอนใหญ่</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">Dulux · ด้าน</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">30GY 55/107</div></div></div>
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:96px;background:#e4d5b7"></div><div style="padding:11px 12px"><div style="font-size:14.5px;font-weight:600;color:#33302b">ห้องนั่งเล่น</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">TOA · เนียน</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">TOA-1042</div></div></div>
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:96px;background:#afc0be"></div><div style="padding:11px 12px"><div style="font-size:14.5px;font-weight:600;color:#33302b">ห้องครัว</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">Nippon · กึ่งเงา</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">NP-2210</div></div></div>
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:96px;background:#c3d2d6"></div><div style="padding:11px 12px"><div style="font-size:14.5px;font-weight:600;color:#33302b">ห้องน้ำชั้นบน</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">Dulux · เนียน</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">50BB 72/030</div></div></div>
+            </div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:#fff;border-top:1px solid #e2ded5;display:flex;align-items:center;padding:0 14px 10px">
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">หน้าหลัก</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;background:#33302b;margin:0 auto"></div><div style="font-size:10.5px;color:#33302b;margin-top:4px;font-weight:600">ห้อง</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:50%;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ของใช้</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ตั้งค่า</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B3 Detail -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">03 · รายละเอียดห้อง</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(45,42,36,.28)">
+          <div style="width:368px;height:812px;background:#eceae3;border-radius:32px;overflow:hidden;position:relative">
+            <!-- big swatch hero with overlay nav -->
+            <div style="height:330px;background:#9cae8f;position:relative">
+              <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:14px;font-weight:600;color:#2b2823"><span>9:41</span><span style="width:17px;height:10px;border:1.5px solid #2b2823;border-radius:3px;display:inline-block"></span></div>
+              <div style="display:flex;justify-content:space-between;padding:6px 18px">
+                <div style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center"><div style="width:9px;height:9px;border-left:2px solid #2b2823;border-bottom:2px solid #2b2823;transform:rotate(45deg);margin-left:3px"></div></div>
+                <div style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center"><div style="width:14px;height:14px;border:2px solid #2b2823;border-radius:4px"></div></div>
+              </div>
+              <!-- swatch code chip big -->
+              <div style="position:absolute;bottom:20px;left:22px;right:22px"><div style="font-family:'Roboto Mono',monospace;font-size:13px;color:#2b2823;font-weight:500">สีจริงที่บันทึก</div><div style="font-family:'Roboto Mono',monospace;font-size:30px;color:#2b2823;font-weight:500;letter-spacing:-.01em;margin-top:2px">30GY 55/107</div></div>
+            </div>
+            <!-- sheet -->
+            <div style="background:#eceae3;border-radius:24px 24px 0 0;margin-top:-22px;position:relative;padding:22px 24px 0;height:460px;overflow:hidden">
+              <div style="font-size:23px;font-weight:700;color:#33302b;letter-spacing:-.02em">ห้องนอนใหญ่</div>
+              <div style="font-size:13.5px;color:#80796e;margin-top:3px">Dulux EasyClean · Sage Whisper</div>
+              <!-- chips -->
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+                <div style="background:#fff;border-radius:11px;padding:9px 13px"><span style="font-size:11px;color:#80796e">ความเงา</span><div style="font-size:13.5px;font-weight:600;color:#33302b;margin-top:1px">ด้าน</div></div>
+                <div style="background:#fff;border-radius:11px;padding:9px 13px"><span style="font-size:11px;color:#80796e">เหลือ</span><div style="font-size:13.5px;font-weight:600;color:#33302b;margin-top:1px">¼ กระป๋อง</div></div>
+                <div style="background:#fff;border-radius:11px;padding:9px 13px"><span style="font-size:11px;color:#80796e">ทาเมื่อ</span><div style="font-size:13.5px;font-weight:600;color:#33302b;margin-top:1px">มี.ค. 67</div></div>
+              </div>
+              <!-- buy from -->
+              <div style="margin-top:16px;background:#fff;border-radius:16px;padding:15px 16px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11.5px;color:#80796e">ซื้อจาก</div><div style="font-size:14.5px;font-weight:600;color:#33302b;margin-top:2px">HomePro รัชดา</div></div><div style="font-family:'Roboto Mono',monospace;font-size:12px;color:#80796e">฿ 420/แกลลอน</div></div>
+              <!-- photos -->
+              <div style="display:flex;gap:10px;margin-top:14px">
+                <div style="flex:1;height:80px;border-radius:13px;background-image:url(https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=320&q=70);background-size:cover;background-position:center"></div>
+                <div style="flex:1;height:80px;border-radius:13px;background-image:url(https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=320&q=70);background-size:cover;background-position:center"></div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:14px 24px 26px;background:linear-gradient(to top,#eceae3 70%,transparent)"><div style="display:flex;gap:10px"><div style="flex:1;background:#33302b;border-radius:14px;padding:15px;text-align:center;color:#fff;font-size:14.5px;font-weight:600">แชร์รหัสสี</div><div style="width:54px;background:#fff;border:1px solid #e2ded5;border-radius:14px;display:flex;align-items:center;justify-content:center"><div style="width:16px;height:16px;border:2px solid #33302b;border-radius:4px"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B4 Household items -->
+      <div style="flex:none">
+        <div style="font-family:'Roboto Mono',monospace;font-size:11px;color:#9a948a;margin-bottom:10px;letter-spacing:.06em">04 · ของใช้ในบ้านอื่น</div>
+        <div style="width:390px;background:#0f0e0c;border-radius:42px;padding:11px;box-shadow:0 18px 50px rgba(45,42,36,.28)">
+          <div style="width:368px;height:812px;background:#eceae3;border-radius:32px;overflow:hidden;position:relative">
+            <div style="height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font-size:14px;font-weight:600;color:#33302b"><span>9:41</span><span style="width:17px;height:10px;border:1.5px solid #33302b;border-radius:3px;display:inline-block"></span></div>
+            <div style="padding:12px 24px 8px"><div style="font-size:25px;font-weight:700;color:#33302b;letter-spacing:-.02em">ของใช้ในบ้าน</div><div style="font-size:13px;color:#80796e;margin-top:2px">พื้น · กระเบื้อง · วอลเปเปอร์ · อื่นๆ</div></div>
+            <div style="padding:10px 24px 0;display:grid;grid-template-columns:1fr 1fr;gap:13px;height:622px;overflow:hidden;align-content:start">
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:84px;background:#b68a5e"></div><div style="padding:11px 12px"><div style="font-size:14px;font-weight:600;color:#33302b">พื้นไม้ลามิเนต</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">ห้องนั่งเล่น</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">D3032</div></div></div>
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:84px;background:#c7c9c4"></div><div style="padding:11px 12px"><div style="font-size:14px;font-weight:600;color:#33302b">กระเบื้อง</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">ห้องน้ำล่าง</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">GT-664</div></div></div>
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:84px;background:#bbd0db"></div><div style="padding:11px 12px"><div style="font-size:14px;font-weight:600;color:#33302b">วอลเปเปอร์</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">ห้องเด็ก</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">GR-118</div></div></div>
+              <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(45,42,36,.05)"><div style="height:84px;background:#ece6da;border-bottom:1px solid #e2ded5"></div><div style="padding:11px 12px"><div style="font-size:14px;font-weight:600;color:#33302b">ยาแนว</div><div style="font-size:11.5px;color:#80796e;margin-top:2px">ครัว · ขาวครีม</div><div style="font-family:'Roboto Mono',monospace;font-size:10.5px;color:#33302b;margin-top:6px;background:#f0eee7;padding:3px 7px;border-radius:5px;display:inline-block">#103</div></div></div>
+            </div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:#fff;border-top:1px solid #e2ded5;display:flex;align-items:center;padding:0 14px 10px">
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">หน้าหลัก</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ห้อง</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:#33302b;margin:0 auto"></div><div style="font-size:10.5px;color:#33302b;margin-top:4px;font-weight:600">ของใช้</div></div>
+              <div style="flex:1;text-align:center"><div style="width:22px;height:22px;border-radius:6px;border:2px solid #c3bdb1;margin:0 auto"></div><div style="font-size:10.5px;color:#9a948a;margin-top:4px">ตั้งค่า</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const LANG_KEY = 'leftoverpaint.lang';
+const DICT = {
+  'LeftoverPaint · ออกแบบหน้าจอหลัก · มือถือ 390px':'LeftoverPaint · Key screen designs · Mobile 390px',
+  'บันทึกสีบ้าน — 2 แนวทางให้เลือก':"Save your home's paint — 2 directions",
+  'ทั้งสองแบบใช้ฟอนต์ Inter วางสีจริงที่บันทึกไว้เป็น':'Both use Inter and make the saved real color the',
+  'swatch ตัวเอก':'hero swatch',
+  'และเดินเรื่องด้วยอารมณ์ "สมุดบันทึกบ้าน" ที่เป็นระเบียบ พึ่งได้ ความต่างอยู่ที่':', carried by a tidy, dependable "home logbook" feel. The difference is in',
+  'เลย์เอาต์ + โทนสี':'layout + color tone',
+  'เลือกแบบที่ชอบแล้วผมจะต่อยอดให้ครบทุกหน้า + ทำเป็น PWA ใช้งานจริง':". Pick one and I'll build out every screen + turn it into a working PWA.",
+  'A · สมุดบันทึก':'A · Logbook',
+  'ครีม-ไม้ อบอุ่น การ์ดเต็มกว้าง swatch ก้อนใหญ่ อ่านสบาย':'Cream & wood, warm. Full-width cards, big swatches, easy to read',
+  'B · แคตตาล็อกสี':'B · Color catalog',
+  'เทาอุ่น-ถ่าน กริดสีก้อนโต โมเดิร์น แน่น แอปจริงจัง':'Warm grey & charcoal. Bold color grid, modern, dense, a serious app',
+  'สมุดบันทึก · ครีม + ไม้':'Logbook · Cream + wood',
+  'แคตตาล็อกสี · เทาอุ่น + ถ่าน':'Color catalog · Warm grey + charcoal',
+  '01 · หน้าหลัก':'01 · Home',
+  '02 · ห้องในบ้าน + swatch':'02 · Rooms + swatch',
+  '03 · รายละเอียดห้อง':'03 · Room detail',
+  '04 · ของใช้ในบ้านอื่น':'04 · Other household items',
+  'วันอังคารที่ 24 มิ.ย.':'Tuesday, 24 Jun',
+  'บ้านของฉัน':'My Home',
+  'ห้องในบ้าน':'Rooms',
+  'ของใช้ในบ้าน':'Household items',
+  'บันทึกล่าสุด':'Recent',
+  'ดูทั้งหมด':'See all',
+  'เพิ่มอย่างรวดเร็ว':'Quick add',
+  'บันทึกห้อง':'Save a room',
+  'ของใช้บ้าน':'Household item',
+  'หน้าหลัก':'Home',
+  'ห้อง':'Rooms',
+  'ของใช้':'Items',
+  'ตั้งค่า':'Settings',
+  'ค้นหาห้อง หรือรหัสสี':'Search room or color code',
+  'ห้องนอนใหญ่':'Master Bedroom',
+  'ห้องนั่งเล่น':'Living Room',
+  'ห้องครัว':'Kitchen',
+  'ห้องน้ำชั้นบน':'Upstairs Bathroom',
+  'ห้องทำงาน':'Study',
+  'Dulux · Sage Whisper · ด้าน':'Dulux · Sage Whisper · Matt',
+  'TOA · Warm Linen · เนียน':'TOA · Warm Linen · Low sheen',
+  'Nippon · Mint Breeze · กึ่งเงา':'Nippon · Mint Breeze · Semi-gloss',
+  'Dulux · Cool Cloud · เนียน':'Dulux · Cool Cloud · Low sheen',
+  'Beger · Forest Calm · ด้าน':'Beger · Forest Calm · Matt',
+  'สีจริง · 30GY 55/107':'Real color · 30GY 55/107',
+  'ทาเมื่อ มี.ค. 2024 · ผนัง 3 ด้าน':'Painted Mar 2024 · 3 walls',
+  'ยี่ห้อ':'Brand',
+  'ชื่อสี':'Color name',
+  'รหัสสี':'Color code',
+  'ความเงา':'Finish',
+  'ด้าน (Matt)':'Matt',
+  'ซื้อจาก':'Bought at',
+  'HomePro รัชดา':'HomePro Ratchada',
+  'บันทึกไว้ก่อนไปซื้อสี':'Save before buying paint',
+  'วัสดุ-รุ่น-ที่ซื้อ เก็บไว้ที่เดียว':'Materials, models & where you bought them, in one place',
+  'พื้นไม้ลามิเนต':'Laminate Flooring',
+  'ห้องนั่งเล่น · โอ๊คธรรมชาติ':'Living room · Natural oak',
+  'กระเบื้องห้องน้ำ':'Bathroom Tiles',
+  'ห้องน้ำชั้นล่าง · เทาด้าน 30×60':'Downstairs bathroom · Matt grey 30×60',
+  'วอลเปเปอร์':'Wallpaper',
+  'ห้องเด็ก · ลายเมฆฟ้า':"Kids' room · Blue clouds",
+  'ยาแนวกระเบื้อง':'Tile Grout',
+  'ครัว · ขาวครีม':'Kitchen · Cream white',
+  'พาเลตต์บ้าน':'Home palette',
+  'เตือนความจำ':'Reminder',
+  'เหลือสีห้องนอนใหญ่ ¼ กระป๋อง':'Master bedroom paint: ¼ can left',
+  'ล่าสุด':'Recent',
+  'ทั้งหมด':'All',
+  'ชั้นบน':'Upstairs',
+  'ชั้นล่าง':'Downstairs',
+  'Dulux · ด้าน':'Dulux · Matt',
+  'TOA · เนียน':'TOA · Low sheen',
+  'Nippon · กึ่งเงา':'Nippon · Semi-gloss',
+  'Dulux · เนียน':'Dulux · Low sheen',
+  'สีจริงที่บันทึก':'Saved real color',
+  'ด้าน':'Matt',
+  'เหลือ':'Left',
+  '¼ กระป๋อง':'¼ can',
+  'ทาเมื่อ':'Painted',
+  'มี.ค. 67':'Mar 24',
+  '฿ 420/แกลลอน':'฿420/gallon',
+  'แชร์รหัสสี':'Share color code',
+  'พื้น · กระเบื้อง · วอลเปเปอร์ · อื่นๆ':'Floors · Tiles · Wallpaper · More',
+  'กระเบื้อง':'Tiles',
+  'ห้องน้ำล่าง':'Downstairs bath',
+  'ห้องเด็ก':"Kids' room",
+  'ยาแนว':'Grout',
+};
+
+class Component extends DCLogic {
+  state = { lang: 'th' };
+  rootRef = (el) => { this._root = el; if (el) this.applyLang(); };
+  componentDidMount() {
+    let lang = 'th';
+    try { const l = localStorage.getItem(LANG_KEY); if (l==='en'||l==='th') lang = l; } catch(e) {}
+    if (lang !== this.state.lang) this.setState({ lang }); else this.applyLang();
+  }
+  componentDidUpdate() { this.applyLang(); }
+  setLang = (lang) => { try { localStorage.setItem(LANG_KEY, lang); } catch(e) {} this.setState({ lang }); };
+  applyLang() {
+    const root = this._root; if (!root) return;
+    const en = this.state.lang === 'en';
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      if (n._origTH === undefined) n._origTH = n.nodeValue;
+      const raw = n._origTH; const key = raw.trim();
+      if (en && key && DICT[key]) n.nodeValue = raw.replace(key, DICT[key]);
+      else n.nodeValue = raw;
+    });
+  }
+  renderVals() {
+    const lang = this.state.lang;
+    return {
+      rootRef: this.rootRef,
+      setTH: () => this.setLang('th'), setEN: () => this.setLang('en'),
+      thBg: lang==='th'?'#a65e3e':'#fff', thColor: lang==='th'?'#fff':'#7a746a',
+      enBg: lang==='en'?'#a65e3e':'#fff', enColor: lang==='en'?'#fff':'#7a746a',
+    };
+  }
+}
+</script>
+</body>
+</html>

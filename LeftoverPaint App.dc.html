@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;background:#d9d4ca}
+  input,select,textarea,button{font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none}
+  .lp-scroll::-webkit-scrollbar{width:0;display:none}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#d9d4ca">
+  <div style="width:390px;height:812px;background:#0f0e0c;border-radius:46px;padding:11px;box-shadow:0 24px 70px rgba(60,50,35,.35);position:relative">
+    <div style="width:368px;height:790px;background:#f6efe3;border-radius:36px;overflow:hidden;position:relative">
+
+      <!-- ============ STATUS BAR ============ -->
+      <div style="height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font-size:14px;font-weight:600;color:#2b2823;position:relative;z-index:5">
+        <span>9:41</span>
+        <span style="width:17px;height:10px;border:1.5px solid #2b2823;border-radius:3px;display:inline-block"></span>
+      </div>
+
+      <!-- ============ LANG TOGGLE ============ -->
+      <div style="position:absolute;top:14px;right:52px;z-index:20;display:flex;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.06);border-radius:9px;overflow:hidden;backdrop-filter:blur(6px)">
+        <div onClick="{{ setTH }}" style="font-size:11px;font-weight:700;padding:5px 9px;cursor:pointer;background:{{ thBg }};color:{{ thColor }}">TH</div>
+        <div onClick="{{ setEN }}" style="font-size:11px;font-weight:700;padding:5px 9px;cursor:pointer;background:{{ enBg }};color:{{ enColor }}">EN</div>
+      </div>
+
+      <!-- ============ LIST (HOME) ============ -->
+      <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+        <div class="lp-scroll" style="height:668px;overflow-y:auto;padding:6px 22px 20px">
+          <div style="font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a89e8c">LEFTOVERPAINT</div>
+          <div style="font-size:26px;font-weight:700;color:#2b2823;letter-spacing:-.02em;margin-top:3px">{{ t.rooms }}</div>
+
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <div style="flex:1;background:#fff;border:1px solid #eadfcb;border-radius:16px;padding:12px 14px"><div style="font-size:24px;font-weight:700;color:#a65e3e;line-height:1">{{ roomCount }}</div><div style="font-size:12px;color:#7a746a;margin-top:3px">{{ t.roomsSaved }}</div></div>
+            <div style="flex:1;background:#fff;border:1px solid #eadfcb;border-radius:16px;padding:12px 14px"><div style="font-size:24px;font-weight:700;color:#8a7d4f;line-height:1">{{ itemCount }}</div><div style="font-size:12px;color:#7a746a;margin-top:3px">{{ t.itemsSaved }}</div></div>
+          </div>
+
+          <div style="margin-top:16px;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:14px;height:14px;border:2px solid #c3b69f;border-radius:50%;flex:none"></div>
+            <input type="text" placeholder="{{ t.search }}" value="{{ search }}" onInput="{{ onSearch }}" style="border:none;background:transparent;font-size:14px;color:#2b2823;width:100%" />
+          </div>
+
+          <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:60px;text-align:center;padding:0 20px">
+              <div style="width:88px;height:88px;border-radius:24px;background:#efe7d6;margin:0 auto;display:flex;align-items:center;justify-content:center"><div style="width:40px;height:40px;border-radius:10px;background:#fff;border:2px dashed #c3b69f"></div></div>
+              <div style="font-size:18px;font-weight:700;color:#2b2823;margin-top:20px">{{ t.emptyRoomTitle }}</div>
+              <div style="font-size:13.5px;color:#7a746a;margin-top:6px;line-height:1.5">{{ t.emptyRoomBody }}</div>
+              <div onClick="{{ startCreateRoom }}" style="margin-top:22px;display:inline-block;background:#a65e3e;color:#fff;font-size:15px;font-weight:600;padding:14px 26px;border-radius:14px;cursor:pointer">{{ t.saveFirstRoom }}</div>
+            </div>
+          </sc-if>
+
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ rooms }}" as="room" hint-placeholder-count="3">
+              <div onClick="{{ room.open }}" style="background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden;display:flex;cursor:pointer">
+                <div style="width:64px;flex:none;background:{{ room.color }}"></div>
+                <div style="padding:13px 14px;flex:1;min-width:0">
+                  <div style="font-size:16px;font-weight:600;color:#2b2823">{{ room.name }}</div>
+                  <div style="font-size:12.5px;color:#7a746a;margin-top:2px">{{ room.sub }}</div>
+                  <div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:7px">{{ room.code }}</div>
+                </div>
+                <sc-if value="{{ room.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:88px;flex:none;align-self:stretch;background-image:url({{ room.photo }});background-size:cover;background-position:center"></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="height:8px"></div>
+        </div>
+      </sc-if>
+
+      <!-- ============ ITEMS ============ -->
+      <sc-if value="{{ isItems }}" hint-placeholder-val="{{ true }}">
+        <div class="lp-scroll" style="height:668px;overflow-y:auto;padding:6px 22px 20px">
+          <div style="font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a89e8c">LEFTOVERPAINT</div>
+          <div style="font-size:26px;font-weight:700;color:#2b2823;letter-spacing:-.02em;margin-top:3px">{{ t.items }}</div>
+          <div style="font-size:13.5px;color:#7a746a;margin-top:2px">{{ t.itemsSub }}</div>
+
+          <sc-if value="{{ itemsEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:70px;text-align:center;padding:0 20px">
+              <div style="width:88px;height:88px;border-radius:24px;background:#efe7d6;margin:0 auto;display:flex;align-items:center;justify-content:center"><div style="width:40px;height:40px;border-radius:10px;background:#fff;border:2px dashed #c3b69f"></div></div>
+              <div style="font-size:18px;font-weight:700;color:#2b2823;margin-top:20px">{{ t.emptyItemTitle }}</div>
+              <div style="font-size:13.5px;color:#7a746a;margin-top:6px;line-height:1.5">{{ t.emptyItemBody }}</div>
+              <div onClick="{{ startCreateItem }}" style="margin-top:22px;display:inline-block;background:#a65e3e;color:#fff;font-size:15px;font-weight:600;padding:14px 26px;border-radius:14px;cursor:pointer">{{ t.addItem }}</div>
+            </div>
+          </sc-if>
+
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+              <div onClick="{{ it.open }}" style="background:#fff;border:1px solid #eadfcb;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center;cursor:pointer">
+                <sc-if value="{{ it.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:56px;height:56px;border-radius:13px;flex:none;background-image:url({{ it.photo }});background-size:cover;background-position:center"></div>
+                </sc-if>
+                <sc-if value="{{ it.noPhoto }}" hint-placeholder-val="{{ true }}">
+                  <div style="width:56px;height:56px;border-radius:13px;flex:none;border:1px solid #e0d6c2;background:{{ it.color }}"></div>
+                </sc-if>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:15.5px;font-weight:600;color:#2b2823">{{ it.name }}</div>
+                  <div style="font-size:12.5px;color:#7a746a;margin-top:2px">{{ it.sub }}</div>
+                  <div style="font-family:'Roboto Mono',monospace;font-size:11.5px;color:#a65e3e;margin-top:6px">{{ it.code }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="height:8px"></div>
+        </div>
+      </sc-if>
+
+      <!-- ============ DETAIL ============ -->
+      <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ true }}">
+        <div class="lp-scroll" style="height:668px;overflow-y:auto;position:relative">
+          <div style="height:248px;position:relative;margin:-48px 0 0;background:{{ current.color }}">
+            <div style="height:48px"></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 18px">
+              <div onClick="{{ goBack }}" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;cursor:pointer"><div style="width:9px;height:9px;border-left:2px solid #2b2823;border-bottom:2px solid #2b2823;transform:rotate(45deg);margin-left:3px"></div></div>
+              <div onClick="{{ startEditCurrent }}" style="height:38px;padding:0 16px;border-radius:19px;background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13.5px;font-weight:600;color:#2b2823">{{ t.edit }}</div>
+            </div>
+            <div style="position:absolute;bottom:16px;left:22px;font-family:'Roboto Mono',monospace;font-size:12px;color:rgba(43,40,35,.7);background:rgba(255,255,255,.55);padding:5px 11px;border-radius:8px">{{ current.codeChip }}</div>
+          </div>
+
+          <div style="padding:20px 22px 30px">
+            <div style="font-size:23px;font-weight:700;color:#2b2823;letter-spacing:-.02em">{{ current.name }}</div>
+            <div style="font-size:14px;color:#7a746a;margin-top:3px">{{ current.metaLine }}</div>
+
+            <div style="margin-top:18px;background:#fff;border:1px solid #eadfcb;border-radius:18px;overflow:hidden">
+              <sc-for list="{{ current.rows }}" as="r" hint-placeholder-count="4">
+                <div style="display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f0e8d8">
+                  <span style="font-size:13.5px;color:#7a746a">{{ r.label }}</span>
+                  <span style="font-size:14px;font-weight:600;color:{{ r.color }};font-family:{{ r.font }};text-align:right;max-width:62%">{{ r.value }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="font-size:14px;font-weight:600;color:#2b2823;margin:20px 0 10px">{{ t.refPhotos }}</div>
+            <image-slot id="{{ current.slotA }}" src="{{ current.photo }}" shape="rounded" radius="16" placeholder="{{ t.dropRoom }}" style="display:block;width:100%;height:190px"></image-slot>
+            <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+              <image-slot id="{{ current.slotB }}" shape="rounded" radius="13" placeholder="{{ t.addCan }}" style="width:96px;height:90px;flex:none"></image-slot>
+              <div style="flex:1;font-size:12.5px;color:#a89e8c;line-height:1.45">{{ t.canHint }}</div>
+            </div>
+
+            <sc-if value="{{ current.hasNote }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:16px;background:#fbf6ec;border:1px solid #efe2c9;border-radius:14px;padding:13px 15px"><div style="font-size:11.5px;color:#a89e8c;font-weight:500">{{ t.noteHead }}</div><div style="font-size:13.5px;color:#5a544a;margin-top:4px;line-height:1.5">{{ current.note }}</div></div>
+            </sc-if>
+
+            <div onClick="{{ deleteCurrent }}" style="margin-top:20px;text-align:center;font-size:13.5px;color:#b54a3a;font-weight:500;padding:12px;cursor:pointer">{{ t.deleteThis }}</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ CREATE / EDIT ============ -->
+      <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ true }}">
+        <div style="height:668px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 22px 12px">
+            <div onClick="{{ goBack }}" style="font-size:14px;color:#7a746a;font-weight:500;cursor:pointer">{{ t.cancel }}</div>
+            <div style="font-size:16px;font-weight:700;color:#2b2823">{{ editTitle }}</div>
+            <div onClick="{{ saveForm }}" style="font-size:14px;color:#a65e3e;font-weight:600;cursor:pointer">{{ t.save }}</div>
+          </div>
+
+          <div class="lp-scroll" style="flex:1;overflow-y:auto;padding:6px 22px 24px">
+            <div style="height:96px;border-radius:16px;border:1px solid #eadfcb;display:flex;align-items:flex-end;padding:12px;background:{{ form.color }}">
+              <span style="font-family:'Roboto Mono',monospace;font-size:12px;color:rgba(43,40,35,.7);background:rgba(255,255,255,.6);padding:4px 9px;border-radius:7px">{{ formCodePreview }}</span>
+            </div>
+
+            <div style="font-size:12px;font-weight:600;color:#7a746a;margin:18px 0 8px">{{ t.savedColor }}</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <sc-for list="{{ swatchPresets }}" as="sw" hint-placeholder-count="6">
+                <div onClick="{{ sw.pick }}" style="width:34px;height:34px;border-radius:10px;cursor:pointer;border:2px solid {{ sw.ring }};background:{{ sw.hex }}"></div>
+              </sc-for>
+              <label style="width:34px;height:34px;border-radius:10px;border:1px dashed #c3b69f;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden">
+                <span style="font-size:16px;color:#a89e8c;line-height:1">+</span>
+                <input type="color" value="{{ form.color }}" onInput="{{ onColor }}" style="position:absolute;inset:-6px;opacity:0;cursor:pointer" />
+              </label>
+            </div>
+
+            <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+              <div>
+                <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ nameLabel }}</div>
+                <input type="text" value="{{ form.name }}" onInput="{{ onName }}" placeholder="{{ namePlaceholder }}" style="width:100%;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:13px 14px;font-size:14px;color:#2b2823" />
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ t.brandLabel }}</div>
+                <input type="text" value="{{ form.brand }}" onInput="{{ onBrand }}" placeholder="{{ t.brandPh }}" style="width:100%;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:13px 14px;font-size:14px;color:#2b2823" />
+              </div>
+              <div style="display:flex;gap:10px">
+                <div style="flex:1.4">
+                  <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ t.codeLabel }}</div>
+                  <input type="text" value="{{ form.code }}" onInput="{{ onCode }}" placeholder="30GY 55/107" style="width:100%;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:13px 14px;font-size:14px;color:#2b2823;font-family:'Roboto Mono',monospace" />
+                </div>
+                <sc-if value="{{ formIsRoom }}" hint-placeholder-val="{{ true }}">
+                  <div style="flex:1">
+                    <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ t.finishLabel }}</div>
+                    <select value="{{ form.finish }}" onChange="{{ onFinish }}" style="width:100%;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:13px 12px;font-size:14px;color:#2b2823">
+                      <sc-for list="{{ finishOpts }}" as="fo" hint-placeholder-count="4">
+                        <option value="{{ fo }}">{{ fo }}</option>
+                      </sc-for>
+                    </select>
+                  </div>
+                </sc-if>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ locationLabel }}</div>
+                <input type="text" value="{{ form.location }}" onInput="{{ onLocation }}" placeholder="{{ locationPlaceholder }}" style="width:100%;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:13px 14px;font-size:14px;color:#2b2823" />
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ t.storeLabel }}</div>
+                <input type="text" value="{{ form.store }}" onInput="{{ onStore }}" placeholder="{{ t.storePh }}" style="width:100%;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:13px 14px;font-size:14px;color:#2b2823" />
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ t.photoLabel }}</div>
+                <div style="display:flex;gap:10px">
+                  <image-slot id="{{ form.slotA }}" src="{{ form.photo }}" shape="rounded" radius="13" placeholder="{{ t.photoRoomPh }}" style="flex:1;height:90px"></image-slot>
+                  <image-slot id="{{ form.slotB }}" shape="rounded" radius="13" placeholder="{{ t.photoCanPh }}" style="flex:1;height:90px"></image-slot>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:600;color:#7a746a;margin-bottom:6px">{{ t.noteHead }}</div>
+                <textarea value="{{ form.note }}" onInput="{{ onNote }}" placeholder="{{ t.notePh }}" rows="2" style="width:100%;background:#fff;border:1px solid #eadfcb;border-radius:13px;padding:13px 14px;font-size:14px;color:#2b2823;resize:none;line-height:1.5"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ FAB ============ -->
+      <sc-if value="{{ showFab }}" hint-placeholder-val="{{ true }}">
+        <div onClick="{{ fabAction }}" style="position:absolute;bottom:90px;right:20px;width:56px;height:56px;border-radius:18px;background:#a65e3e;box-shadow:0 8px 22px rgba(166,94,62,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6">
+          <div style="position:relative;width:20px;height:20px"><div style="position:absolute;top:9px;left:0;width:20px;height:2.5px;background:#fff;border-radius:2px"></div><div style="position:absolute;left:9px;top:0;width:2.5px;height:20px;background:#fff;border-radius:2px"></div></div>
+        </div>
+      </sc-if>
+
+      <!-- ============ BOTTOM NAV ============ -->
+      <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:#fffdf8;border-top:1px solid #eadfcb;display:flex;align-items:center;padding:0 14px 10px;z-index:5">
+          <div onClick="{{ goRooms }}" style="flex:1;text-align:center;cursor:pointer"><div style="width:22px;height:22px;border-radius:6px;margin:0 auto;background:{{ navRoomsBg }};border:2px solid {{ navRoomsBorder }}"></div><div style="font-size:10.5px;margin-top:4px;font-weight:{{ navRoomsWeight }};color:{{ navRoomsColor }}">{{ t.navRooms }}</div></div>
+          <div onClick="{{ goItems }}" style="flex:1;text-align:center;cursor:pointer"><div style="width:22px;height:22px;border-radius:50%;margin:0 auto;background:{{ navItemsBg }};border:2px solid {{ navItemsBorder }}"></div><div style="font-size:10.5px;margin-top:4px;font-weight:{{ navItemsWeight }};color:{{ navItemsColor }}">{{ t.navItems }}</div></div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const KEY = 'leftoverpaint.entities.v3';
+const LANG_KEY = 'leftoverpaint.lang';
+const SWATCHES = ['#9cae8f','#e4d5b7','#afc0be','#c3d2d6','#87977e','#b68a5e','#c7c9c4','#bbd0db','#d8cdba','#a8b6c9'];
+
+const PHOTO = {
+  bedroom:  'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=640&q=70',
+  living:   'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=640&q=70',
+  bathroom: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=640&q=70',
+  floor:    'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=640&q=70',
+  tiles:    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=640&q=70',
+};
+
+const FINISHES = { th:['ด้าน','เนียน','กึ่งเงา','เงา'], en:['Matt','Low sheen','Semi-gloss','Gloss'] };
+
+const STR = {
+  th: {
+    rooms:'ห้องในบ้าน', items:'ของใช้ในบ้าน',
+    roomsSaved:'ห้องบันทึกไว้', itemsSaved:'ของใช้ในบ้าน',
+    search:'ค้นหาห้องหรือรหัสสี',
+    emptyRoomTitle:'ยังไม่มีห้องที่บันทึกไว้',
+    emptyRoomBody:'เริ่มจากห้องแรก เก็บยี่ห้อ รหัสสี และรูปไว้ จะได้ไม่ลืมเวลาไปซื้อสีมาแต้มซ่อม',
+    saveFirstRoom:'บันทึกห้องแรก',
+    itemsSub:'เก็บพื้น กระเบื้อง วอลเปเปอร์ และอื่นๆ ไว้ที่เดียว',
+    emptyItemTitle:'ยังไม่มีของใช้ที่บันทึกไว้',
+    emptyItemBody:'เก็บรุ่นของพื้น กระเบื้อง วอลเปเปอร์ ไว้อ้างอิงเวลาซ่อมหรือซื้อเพิ่ม',
+    addItem:'เพิ่มของใช้',
+    edit:'แก้ไข', save:'บันทึก', cancel:'ยกเลิก',
+    refPhotos:'รูปอ้างอิง', dropRoom:'ลากรูปห้องมาวาง', addCan:'+ รูปกระป๋อง',
+    canHint:'เพิ่มรูปกระป๋องสีไว้เทียบยี่ห้อและรหัส เวลาไปซื้อมาแต้มซ่อม',
+    noteHead:'บันทึกเพิ่มเติม', deleteThis:'ลบรายการนี้',
+    savedColor:'สีจริงที่บันทึก',
+    brandLabel:'ยี่ห้อสี / วัสดุ', brandPh:'เช่น Dulux, TOA, COTTO',
+    codeLabel:'รหัสสี / รุ่น', finishLabel:'ความเงา',
+    storeLabel:'ซื้อจาก', storePh:'เช่น HomePro รัชดา',
+    photoLabel:'รูป', photoRoomPh:'รูปห้อง/วัสดุ', photoCanPh:'รูปกระป๋อง',
+    notePh:'เช่น เหลือ ¼ กระป๋อง เก็บในห้องเก็บของ',
+    navRooms:'ห้อง', navItems:'ของใช้',
+    titleRoomNew:'บันทึกห้อง', titleItemNew:'เพิ่มของใช้', titleEdit:'แก้ไข',
+    nameRoomLabel:'ชื่อห้อง', nameItemLabel:'ชื่อของใช้',
+    nameRoomPh:'เช่น ห้องนอนใหญ่', nameItemPh:'เช่น พื้นไม้ลามิเนต',
+    locRoomLabel:'ตำแหน่ง', locItemLabel:'อยู่ห้องไหน',
+    locRoomPh:'เช่น ชั้นบน · ผนัง 3 ด้าน', locItemPh:'เช่น ห้องนั่งเล่น',
+    codeFallbackRoom:'รหัสสี', codeFallbackItem:'รุ่น',
+    rowBrand:'ยี่ห้อ', rowColorName:'ชื่อสี', rowCode:'รหัสสี', rowModel:'รุ่น',
+    rowFinish:'ความเงา', rowLocRoom:'ตำแหน่ง', rowLocItem:'อยู่ห้อง', rowStore:'ซื้อจาก',
+    codeChip:'รหัสสีจริง',
+  },
+  en: {
+    rooms:'My Rooms', items:'Household Items',
+    roomsSaved:'rooms saved', itemsSaved:'items saved',
+    search:'Search room or color code',
+    emptyRoomTitle:'No rooms saved yet',
+    emptyRoomBody:'Start with your first room. Keep the brand, color code and a photo so you never forget when buying touch-up paint.',
+    saveFirstRoom:'Add your first room',
+    itemsSub:'Keep floors, tiles, wallpaper and more in one place',
+    emptyItemTitle:'No items saved yet',
+    emptyItemBody:'Save the model of floors, tiles and wallpaper for reference when repairing or buying more.',
+    addItem:'Add item',
+    edit:'Edit', save:'Save', cancel:'Cancel',
+    refPhotos:'Reference photos', dropRoom:'Drop a room photo', addCan:'+ Paint can',
+    canHint:'Add a photo of the paint can to match brand and code when buying touch-up paint.',
+    noteHead:'Notes', deleteThis:'Delete this entry',
+    savedColor:'Saved color',
+    brandLabel:'Brand / material', brandPh:'e.g. Dulux, TOA, COTTO',
+    codeLabel:'Color code / model', finishLabel:'Finish',
+    storeLabel:'Bought at', storePh:'e.g. HomePro Ratchada',
+    photoLabel:'Photos', photoRoomPh:'Room / material', photoCanPh:'Paint can',
+    notePh:'e.g. ¼ can left, stored in the utility room',
+    navRooms:'Rooms', navItems:'Items',
+    titleRoomNew:'Add room', titleItemNew:'Add item', titleEdit:'Edit',
+    nameRoomLabel:'Room name', nameItemLabel:'Item name',
+    nameRoomPh:'e.g. Master bedroom', nameItemPh:'e.g. Laminate flooring',
+    locRoomLabel:'Location', locItemLabel:'Which room',
+    locRoomPh:'e.g. Upstairs · 3 walls', locItemPh:'e.g. Living room',
+    codeFallbackRoom:'Color code', codeFallbackItem:'Model',
+    rowBrand:'Brand', rowColorName:'Color name', rowCode:'Color code', rowModel:'Model',
+    rowFinish:'Finish', rowLocRoom:'Location', rowLocItem:'Room', rowStore:'Bought at',
+    codeChip:'Saved code',
+  },
+};
+
+function seed() {
+  return [
+    { id:'r1', type:'room', name:{th:'ห้องนอนใหญ่',en:'Master Bedroom'}, brand:'Dulux EasyClean', code:'30GY 55/107', finish:{th:'ด้าน',en:'Matt'}, location:{th:'ชั้นบน · ผนัง 3 ด้าน',en:'Upstairs · 3 walls'}, store:{th:'HomePro รัชดา',en:'HomePro Ratchada'}, color:'#9cae8f', note:{th:'เหลือ ¼ กระป๋อง เก็บในห้องเก็บของ',en:'¼ can left, stored in the utility room'}, colorName:'Sage Whisper', photo:PHOTO.bedroom },
+    { id:'r2', type:'room', name:{th:'ห้องนั่งเล่น',en:'Living Room'}, brand:'TOA SuperShield', code:'TOA-1042', finish:{th:'เนียน',en:'Low sheen'}, location:{th:'ชั้นล่าง',en:'Downstairs'}, store:{th:'ไทวัสดุ',en:'Thai Watsadu'}, color:'#e4d5b7', note:'', colorName:'Warm Linen', photo:PHOTO.living },
+    { id:'r3', type:'room', name:{th:'ห้องน้ำชั้นบน',en:'Upstairs Bathroom'}, brand:'Dulux', code:'50BB 72/030', finish:{th:'เนียน',en:'Low sheen'}, location:{th:'ชั้นบน',en:'Upstairs'}, store:'HomePro', color:'#c3d2d6', note:'', colorName:'Cool Cloud', photo:PHOTO.bathroom },
+    { id:'i1', type:'item', name:{th:'พื้นไม้ลามิเนต',en:'Laminate Flooring'}, brand:'Kronotex', code:'D3032', finish:'', location:{th:'ห้องนั่งเล่น',en:'Living room'}, store:{th:'บุญถาวร',en:'Boonthavorn'}, color:'#b68a5e', note:{th:'โอ๊คธรรมชาติ 8 มม.',en:'Natural oak, 8mm'}, colorName:'', photo:PHOTO.floor },
+    { id:'i2', type:'item', name:{th:'กระเบื้องห้องน้ำ',en:'Bathroom Tiles'}, brand:'COTTO', code:'GT-664', finish:'', location:{th:'ห้องน้ำชั้นล่าง',en:'Downstairs bathroom'}, store:'HomePro', color:'#c7c9c4', note:{th:'เทาด้าน 30×60',en:'Matt grey 30×60'}, colorName:'', photo:PHOTO.tiles },
+  ];
+}
+
+class Component extends DCLogic {
+  state = { screen:'list', currentId:null, search:'', form:null, lang:'th' };
+
+  componentDidMount() {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+    if (!Array.isArray(data)) { data = seed(); this.persist(data); }
+    let lang = 'th';
+    try { const l = localStorage.getItem(LANG_KEY); if (l==='en'||l==='th') lang = l; } catch(e) {}
+    this.setState({ entities: data, lang });
+  }
+
+  persist(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e) {} }
+
+  setLang = (lang) => { try { localStorage.setItem(LANG_KEY, lang); } catch(e) {} this.setState({ lang }); };
+
+  tx(v) { const lang = this.state.lang; if (v && typeof v === 'object') return v[lang] || v.th || v.en || ''; return v || ''; }
+
+  blankForm(type) {
+    const id = 'e' + Date.now();
+    return { id, type, name:'', brand:'', code:'', finish: FINISHES[this.state.lang][0], location:'', store:'', color:'#9cae8f', note:'', colorName:'', photo:'', _new:true,
+             slotA:'slot-'+id+'-a', slotB:'slot-'+id+'-b' };
+  }
+
+  saveForm = () => {
+    const f = this.state.form;
+    if (!f) return;
+    if (!f.name || !f.name.trim()) { this.setState({ screen:'edit' }); return; }
+    const list = (this.state.entities||[]).slice();
+    const clean = Object.assign({}, f); delete clean._new;
+    const idx = list.findIndex(e => e.id === f.id);
+    if (idx >= 0) list[idx] = clean; else list.push(clean);
+    this.persist(list);
+    this.setState({ entities:list, form:null, screen:'detail', currentId:f.id });
+  };
+
+  deleteCurrent = () => {
+    const cur = (this.state.entities||[]).find(e => e.id===this.state.currentId);
+    const list = (this.state.entities||[]).filter(e => e.id !== this.state.currentId);
+    this.persist(list);
+    this.setState({ entities:list, screen: cur && cur.type==='item' ? 'items':'list', currentId:null });
+  };
+
+  field(key) { return (e) => { const v = e.target.value; this.setState(s => ({ form: Object.assign({}, s.form, { [key]: v }) })); }; }
+
+  renderVals() {
+    const screen = this.state.screen;
+    const lang = this.state.lang;
+    const t = STR[lang];
+    const tx = (v) => this.tx(v);
+    const all = this.state.entities || [];
+    const q = (this.state.search||'').trim().toLowerCase();
+
+    const mapEntity = (e) => ({
+      raw:e,
+      name:tx(e.name), color:e.color, photo:e.photo||'', hasPhoto: !!e.photo, noPhoto: !e.photo,
+      code:e.code || '—',
+      sub: e.type==='room'
+            ? [e.brand, e.colorName, tx(e.finish)].filter(Boolean).join(' · ')
+            : [tx(e.location), e.brand].filter(Boolean).join(' · '),
+      open: () => this.setState({ screen:'detail', currentId:e.id }),
+    });
+
+    let rooms = all.filter(e => e.type==='room');
+    if (q) rooms = rooms.filter(e => (tx(e.name)+' '+e.code+' '+(e.brand||'')+' '+(e.colorName||'')).toLowerCase().includes(q));
+    const items = all.filter(e => e.type==='item');
+
+    const cur = all.find(e => e.id === this.state.currentId);
+    let current = null;
+    if (cur) {
+      const rows = [];
+      rows.push({ label:t.rowBrand, value:cur.brand||'—', color:'#2b2823', font:'Inter' });
+      if (cur.type==='room' && cur.colorName) rows.push({ label:t.rowColorName, value:cur.colorName, color:'#2b2823', font:'Inter' });
+      rows.push({ label: cur.type==='room'?t.rowCode:t.rowModel, value:cur.code||'—', color:'#a65e3e', font:"'Roboto Mono', monospace" });
+      if (cur.type==='room') rows.push({ label:t.rowFinish, value:tx(cur.finish)||'—', color:'#2b2823', font:'Inter' });
+      if (cur.location) rows.push({ label: cur.type==='room'?t.rowLocRoom:t.rowLocItem, value:tx(cur.location), color:'#2b2823', font:'Inter' });
+      if (cur.store) rows.push({ label:t.rowStore, value:tx(cur.store), color:'#2b2823', font:'Inter' });
+      current = {
+        color:cur.color, name:tx(cur.name), codeChip: t.codeChip + ' · ' + (cur.code||'—'), photo:cur.photo||'',
+        metaLine: cur.type==='room' ? [cur.brand, cur.colorName].filter(Boolean).join(' · ') : (tx(cur.location)||cur.brand||''),
+        rows, hasNote: !!(tx(cur.note) && tx(cur.note).trim()), note:tx(cur.note),
+        slotA:'slot-'+cur.id+'-a', slotB:'slot-'+cur.id+'-b',
+      };
+    }
+
+    const f = this.state.form;
+    const formIsRoom = f ? f.type==='room' : true;
+
+    return {
+      t,
+      isList: screen==='list', isItems: screen==='items', isDetail: screen==='detail', isEdit: screen==='edit',
+      isEmpty: screen==='list' && rooms.length===0 && !q,
+      itemsEmpty: items.length===0,
+      roomCount: rooms.length, itemCount: items.length,
+      rooms: rooms.map(mapEntity), items: items.map(mapEntity),
+      current,
+      search: this.state.search,
+      onSearch: (e)=> this.setState({ search:e.target.value }),
+
+      setTH: ()=> this.setLang('th'), setEN: ()=> this.setLang('en'),
+      thBg: lang==='th'?'#a65e3e':'transparent', thColor: lang==='th'?'#fff':'#7a746a',
+      enBg: lang==='en'?'#a65e3e':'transparent', enColor: lang==='en'?'#fff':'#7a746a',
+
+      startCreateRoom: ()=> this.setState({ form:this.blankForm('room'), screen:'edit' }),
+      startCreateItem: ()=> this.setState({ form:this.blankForm('item'), screen:'edit' }),
+      startEditCurrent: ()=> { const c=all.find(e=>e.id===this.state.currentId); if(c) this.setState({ form:{ id:c.id, type:c.type, name:tx(c.name), brand:c.brand||'', code:c.code||'', finish:tx(c.finish)||FINISHES[lang][0], location:tx(c.location), store:tx(c.store), color:c.color, note:tx(c.note), colorName:c.colorName||'', photo:c.photo||'', slotA:'slot-'+c.id+'-a', slotB:'slot-'+c.id+'-b' }, screen:'edit' }); },
+      goBack: ()=> { if(screen==='edit'){ const wasNew=f&&f._new; this.setState({ screen: wasNew? (formIsRoom?'list':'items') : 'detail', form:null }); } else { const c=all.find(e=>e.id===this.state.currentId); this.setState({ screen: c&&c.type==='item'?'items':'list' }); } },
+      deleteCurrent: this.deleteCurrent,
+      saveForm: this.saveForm,
+
+      form: f || { color:'#9cae8f', name:'', brand:'', code:'', finish:'', location:'', store:'', note:'', photo:'', slotA:'', slotB:'' },
+      formIsRoom,
+      finishOpts: FINISHES[lang],
+      editTitle: f ? (f._new ? (formIsRoom?t.titleRoomNew:t.titleItemNew) : t.titleEdit) : t.save,
+      nameLabel: formIsRoom ? t.nameRoomLabel : t.nameItemLabel,
+      namePlaceholder: formIsRoom ? t.nameRoomPh : t.nameItemPh,
+      locationLabel: formIsRoom ? t.locRoomLabel : t.locItemLabel,
+      locationPlaceholder: formIsRoom ? t.locRoomPh : t.locItemPh,
+      formCodePreview: (f && f.code) ? f.code : (formIsRoom?t.codeFallbackRoom:t.codeFallbackItem),
+      swatchPresets: SWATCHES.map(hex => ({ hex, ring: (f && f.color===hex)?'#a65e3e':'transparent', pick: ()=> this.setState(s=>({ form:Object.assign({},s.form,{color:hex}) })) })),
+
+      onName:this.field('name'), onBrand:this.field('brand'), onCode:this.field('code'),
+      onFinish:this.field('finish'), onLocation:this.field('location'), onStore:this.field('store'),
+      onNote:this.field('note'), onColor:this.field('color'),
+
+      showFab: screen==='list' || screen==='items',
+      fabAction: ()=> this.setState({ form:this.blankForm(screen==='items'?'item':'room'), screen:'edit' }),
+      showNav: screen==='list' || screen==='items',
+      goRooms: ()=> this.setState({ screen:'list' }),
+      goItems: ()=> this.setState({ screen:'items' }),
+      navRoomsBg: screen==='list'?'#a65e3e':'transparent',
+      navRoomsBorder: screen==='list'?'#a65e3e':'#c3b69f',
+      navRoomsColor: screen==='list'?'#a65e3e':'#9a948a',
+      navRoomsWeight: screen==='list'?'600':'400',
+      navItemsBg: screen==='items'?'#a65e3e':'transparent',
+      navItemsBorder: screen==='items'?'#a65e3e':'#c3b69f',
+      navItemsColor: screen==='items'?'#a65e3e':'#9a948a',
+      navItemsWeight: screen==='items'?'600':'400',
+    };
+  }
+}
+</script>
+</body>
+</html>
