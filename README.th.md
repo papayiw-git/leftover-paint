@@ -11,11 +11,11 @@ Release: https://github.com/papayiw-git/leftover-paint/releases/tag/v0.1.0
 
 ## ภาพประกอบ
 
-![LeftoverPaint design overview](screenshots/leftover-paint-design-overview.png)
+![LeftoverPaint design overview](screenshots/leftover-paint-design-overview-th.png)
 
 | รายการห้อง | รายละเอียดห้อง | ฟอร์มแก้ไข |
 | --- | --- | --- |
-| ![LeftoverPaint room list](screenshots/leftover-paint-app-list.png) | ![LeftoverPaint room detail](screenshots/leftover-paint-room-detail.png) | ![LeftoverPaint edit form](screenshots/leftover-paint-edit-form.png) |
+| ![LeftoverPaint room list](screenshots/leftover-paint-app-list-th.png) | ![LeftoverPaint room detail](screenshots/leftover-paint-room-detail-th.png) | ![LeftoverPaint edit form](screenshots/leftover-paint-edit-form-th.png) |
 
 ## ไฟล์ที่ส่งมอบ
 
